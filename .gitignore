@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+dist/
+*.c4d
+*.c4d.bak

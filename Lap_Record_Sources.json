@@ -1,0 +1,97 @@
+{
+  "Austin": [
+    96.169,
+    "Charles Leclerc, 2019",
+    "https://www.formula1.com/en/racing/2026/united-states"
+  ],
+  "Budapest": [
+    76.627,
+    "Lewis Hamilton, 2020",
+    "https://www.formula1.com/en/racing/2026/hungary"
+  ],
+  "Catalunya": [
+    78.183,
+    "Valtteri Bottas, 2020; historical layout",
+    "https://www.formula1.com/en/results/2020/races/1050/spain/fastest-laps"
+  ],
+  "Hockenheim": [
+    73.78,
+    "Kimi Raikkonen, 2004",
+    "https://www.formula1.com/en/results/2004/awards/fastest-laps"
+  ],
+  "Melbourne": [
+    84.125,
+    "Michael Schumacher, 2004; historical layout",
+    "https://www.formula1.com/en/results/2004/races/753/australia/fastest-laps"
+  ],
+  "MexicoCity": [
+    77.774,
+    "Valtteri Bottas, 2021",
+    "https://www.formula1.com/en/racing/2026/mexico"
+  ],
+  "Montreal": [
+    73.078,
+    "Valtteri Bottas, 2019",
+    "https://www.formula1.com/en/racing/2026/canada"
+  ],
+  "Monza": [
+    80.901,
+    "Lando Norris, 2025",
+    "https://www.formula1.com/en/racing/2026/italy"
+  ],
+  "Sakhir": [
+    91.447,
+    "Pedro de la Rosa, 2005; GP layout",
+    "https://www.formula1.com/en/racing/2024/bahrain"
+  ],
+  "SaoPaulo": [
+    70.54,
+    "Valtteri Bottas, 2018",
+    "https://www.formula1.com/en/racing/2026/brazil"
+  ],
+  "Sepang": [
+    94.08,
+    "Sebastian Vettel, 2017",
+    "https://en.wikipedia.org/wiki/Sepang_International_Circuit"
+  ],
+  "Shanghai": [
+    92.238,
+    "Michael Schumacher, 2004",
+    "https://www.formula1.com/en/racing/2026/china"
+  ],
+  "Silverstone": [
+    87.097,
+    "Max Verstappen, 2020",
+    "https://www.formula1.com/en/racing/2026/great-britain"
+  ],
+  "Sochi": [
+    95.761,
+    "Lewis Hamilton, 2019",
+    "https://www.formula1.com/en/results/2019/awards/fastest-laps"
+  ],
+  "Spa": [
+    104.701,
+    "Sergio Perez, 2024",
+    "https://www.formula1.com/en/racing/2026/belgium"
+  ],
+  "Spielberg": [
+    65.619,
+    "Carlos Sainz, 2020; historical 4.318 km layout",
+    "https://www.formula1.com/en/racing/2020/austria"
+  ],
+  "Suzuka": [
+    90.965,
+    "Kimi Antonelli, 2025",
+    "https://www.formula1.com/en/racing/2026/japan"
+  ],
+  "YasMarina": [
+    99.283,
+    "Lewis Hamilton, 2019; historical layout",
+    "https://www.formula1.com/en/results/2019/races/1020/abu-dhabi/fastest-laps"
+  ],
+  "Zandvoort": [
+    71.097,
+    "Lewis Hamilton, 2021; newer layout reference",
+    "https://www.formula1.com/en/racing/2026/netherlands"
+  ]
+}

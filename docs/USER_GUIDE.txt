@@ -1,0 +1,290 @@
+F1 CIRCUIT SPLINES 1.7 — Adjustable speed simulation
+
+MONTREAL MAPPED SURROUNDINGS — v1.7
+Choose Montreal and leave Montreal mapped surroundings checked. The new
+circuit includes a separate Montreal | Mapped surroundings group. The option
+has no effect for other circuits. Create a new Montreal rig to use it;
+previously created rigs are not modified.
+
+This is an OFFLINE map-derived blockout: 2 island outlines, 10 water polygons,
+168 park/vegetation polygons, 752 road/path ways and 223 building footprints.
+Includes a source-width asphalt ribbon underneath the circuit splines.
+Buildings use explicit OSM height where present (2), levels x 3.2 m where
+available, or a 7 m fallback. The 221 inferred heights are labelled estimated.
+Building shapes are simple extrusions: no facade textures or detailed roofs.
+The Biosphere, casino, bridges and grandstands are not architectural models.
+Roads are flat ribbons with generic 1.8/5.5 m widths. Bridges are not elevated.
+Some multipolygon features are omitted; coverage is not a complete city model.
+
+Ground is FLAT, with small illustrative layer offsets to prevent z-fighting.
+No surveyed elevation mesh, slopes, satellite textures or tree scatter is
+included. This establishes geographic context before adding terrain detail.
+The coverage follows a fixed island-area map extract, with buildings and
+paths filtered to within approximately 650 m of the circuit at any sample.
+
+Alignment: rigid registration of the bundled circuit to OSM way 136717490,
+using a local equirectangular projection; RMS residual approximately 1.47 m.
+Surroundings use the SAME centering, rotation and scale as the circuit, so
+creating a rotated/scaled circuit keeps them aligned. Object locations are
+estimates, not survey-grade. The flat ground also omits track elevation.
+
+The environment is organized into Land, Park, Water, Building, Road and Track
+folders. Hide individual folders for a simpler view. These are editable native
+C4D objects. Materials are standard C4D colour materials; convert/replace them
+for Redshift as needed. Many polygon fills use native Extrude caps; their
+appearance still needs verification inside Cinema 4D.
+
+SOURCE AND LICENSE FOR MONTREAL ENVIRONMENT
+OpenStreetMap contributors. Data retrieved 1 November 2026 UTC.
+https://www.openstreetmap.org/copyright
+Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+The derived map database is included as Montreal_Environment_Data.json under
+ODbL 1.0. Retain attribution when sharing it or rendered works based on it.
+Do not assume the unrelated TUM data's LGPL replaces the OSM database license.
+Alignment parameters are in Montreal_Alignment.json. The coordinate values
+in the derived database are local source-track metres, not latitude/longitude.
+The bundled preview is a 2D geographic QA plot, not a Cinema 4D render.
+
+VALIDATION OF ENVIRONMENT
+Finite coordinates and feature counts checked. Native-object test doubles
+verified all buildings/roads build and the asphalt's horizontal coordinates
+match the circuit boundaries exactly across 3 rotations and both planes.
+The geographic overlay was visually inspected; in-app C4D rendering was not
+available during development. No change to the speed simulation is intended.
+
+QUICK START
+1. Extract the ZIP and open F1_Circuit_Splines.py in Cinema 4D Script Manager.
+2. Click Execute, choose your circuit and leave Add simulated camera rig on.
+3. Click Create splines. The script creates a NEW independent circuit and rig.
+4. Select the Camera Rig null and open its User Data tab.
+5. Play or scrub the timeline. Activate its Lap Camera in Object Manager to
+   look through the camera. A local camera offset can create a chase view.
+Existing older rigs are not upgraded in place. Keep or remove them as desired.
+The script is self-contained, offline, and needs Cinema 4D with Python 3.
+
+
+CAMERA HUD (v1.6)
+Each new camera now has a child named HUD | Camera overlay. Activate the Lap
+Camera to see it. The HUD uses native Cinema 4D Text (MoText) objects with Depth set to zero.
+There are no separate Text Splines or Extrude objects for the text. It is real scene geometry attached to the camera, not the
+viewport's built-in HUD, so it can appear in renders.
+
+Display:
+- Track name and location.
+- Estimated corner number, or STRAIGHT.
+- Speed in km/h.
+- Estimated gear, from 1 to 8; N when stopped.
+- Combined G, signed longitudinal G and lateral G magnitude.
+- ACCEL: bright green while accelerating; dim otherwise.
+- BRAKE: bright red while decelerating; dim otherwise.
+- Simulation diagnostics remain available on the rig User Data tab.
+
+Select Camera Rig > User Data:
+Show camera HUD toggles visibility.
+Gear upshift speeds km/h contains seven increasing comma-separated speeds.
+Defaults: 80,115,150,185,220,260,300. Gear is inferred from speed, with no
+gearbox simulation, clutch, RPM, shifting delay or hysteresis. Invalid gear
+thresholds show CHECK SETTINGS and stop motion until corrected.
+HUD object and material links should normally be left as created.
+Additional output fields expose gear, G values and estimated corner for other
+expressions. Do not delete or rename HUD_ objects if you want live updates.
+
+G FORCE AND LIGHTS
+Longitudinal G is the simulated acceleration/braking along the racing line.
+Lateral G magnitude is v squared times interpolated curvature divided by g.
+Combined G is sqrt(longitudinal squared + lateral squared). It excludes the
+static vertical 1 G from gravity, elevation, banking and suspension effects.
+The simulation uses independent longitudinal and lateral limits, so combined
+G can exceed the Cornering grip setting.
+The lights use a +/-0.03 G deadband. They indicate net acceleration or
+braking state, NOT measured throttle/brake pedal positions. At constant speed
+they are dim, including when travelling at the top-speed limit.
+
+ESTIMATED CORNERS
+The source has no official numbered-corner metadata. Bends are detected from
+baked curvature and numbered in spline order, with peaks spaced at least
+70 m apart. A corner zone requires curvature above 0.002 per metre and lies
+within 120 m of its detected apex. Adjacent bends may merge or split.
+The numbering does not claim to match F1 corner numbers. The spline's first
+point is not necessarily the official start line. EST. is always displayed.
+
+LAYOUT AND CAMERA (v1.6)
+The reference screenshot guides the layout: large title/location at top left,
+large speed and gear at bottom left, corner/G-force beneath, and right-aligned
+ACCEL/BRAKE at bottom right. Inactive indicators are dim, active indicators
+are green/red. Gear and corner labels retain EST. to distinguish estimates.
+
+The camera is elevated in local Y by longest_dimension * 0.0005 (0.6 units at
+size 1200) and aimed 8 degrees downward. Its Coordinates remain editable;
+no expression resets your camera adjustment. The camera uses a 36 mm lens
+and 36 mm sensor. HUD is 300 scene units in front of it.
+
+Layout is computed from the active render width, height and pixel aspect
+AT CREATION. It supports portrait and landscape without changing render
+settings. The reference's portrait layout will match most closely when your
+render settings are portrait before running the script. Wider frames use
+smaller proportional text. Font metrics vary by installed/default font.
+Changing render aspect or lens afterward requires repositioning/scaling the
+HUD or recreating the rig. Native Text objects remain individually editable.
+Dynamic values overwrite strings only, leaving fonts, sizes and positions.
+
+MINI MAP
+The upper-right mini-map contains a thin Sweep around a miniature copy of
+the racing line, plus an orange sphere marking the car. The map is flat in
+camera space and uses the same smoothing and Uniform interpolation as the
+full-size racing line. Both Align to Spline tags receive exactly the same
+progress each evaluation, including braking, acceleration, scrubbing,
+constant-speed mode and looping. Camera height/tilt do not move the marker
+off the track. The marker identifies the rig's racing-line position.
+
+Mini map | Move or scale freely is a child of the HUD. Move or scale this null
+to adjust placement and size. The Line thickness circle controls the track
+stroke; the Live car sphere radius controls marker size. The map follows the
+chosen circuit rotation and has no elevation or geographic north guarantee.
+Editing the full-size racing spline after creation does not update the map;
+recreate the rig after geometry changes.
+
+RENDERING
+The overlay uses standard C4D luminance materials for Standard/Physical
+rendering and object colours for the viewport. REDSHIFT requires conversion
+or replacement with Redshift emissive materials. Keep the rig's green/red/dim
+material links pointing at the matching replacements for animated lights.
+This is scene geometry: it can be occluded, and depth of field/motion blur
+can affect it. For a clean composite, render separately or configure your
+renderer's visibility/compositing options.
+
+VALIDATION OF v1.6
+Signature-matched C4D test doubles verified all 19 circuits in XZ and XY,
+native Text types and zero depth, portrait anchors, raised/downward camera
+direction, mini-map hierarchy/bounds, and identical marker/camera progress
+through scrubbing, looping and invalid settings. Full simulation regression
+checks also pass. Native font appearance and final camera framing still
+require an in-app Cinema 4D check.
+
+SIMULATION CONTROLS (on the Camera Rig null)
+Use speed simulation       On by default.
+Top speed (km/h)            330.0 — hard speed ceiling.
+Acceleration limit (G)     0.8 — acceleration along the racing line.
+Braking limit (G)          3.0 — stronger braking allows later braking.
+Cornering grip (G)         2.5 — higher values permit faster cornering.
+Start frame               0 — simulation begins here, already moving.
+Loop laps                 Off — enable for seamless repeating flying laps.
+Calculated lap seconds    Output: resulting lap duration, not a target.
+Speed km/h                Output: current simulated speed.
+Simulation status         Output: mode or invalid-input explanation.
+
+One G is 9.80665 metres per second squared. All four performance controls
+must be positive and finite. Invalid settings stop motion and show a status.
+Changing a performance control recalculates the speed table on the next tag
+evaluation. While paused, move the playhead if the display has not refreshed.
+Do not animate the performance settings: changing them changes the entire
+lap's time-distance mapping and may make the camera jump. Use fixed settings
+for each shot. Output fields are overwritten by the expression.
+
+The old Constant-mode lap seconds field is only used when Use speed
+simulation is OFF. It retains the circuit's editable race-record preset.
+Record reference/source fields describe that preset, not the simulated lap.
+Simulation mode does not scale its speeds to force a record lap time.
+
+WHAT THE SIMULATION DOES
+- Bakes a distance/curvature model of the generated racing line in METRES.
+- Samples the same Bezier handles as the visible racing spline, then uses
+  approximately 4 m arc-length samples and a roughly 24 m curvature window.
+- Limits corner speed using v = sqrt(lateral_acceleration / curvature).
+- Propagates acceleration constraints forward and braking constraints backward
+  around the entire closed circuit, including the start/finish seam.
+- Builds a time-distance table, with constant-acceleration interpolation
+  within each small interval. Reuses that table until settings change.
+- Drives the null's Align to Spline position. Tangential is enabled (+Z axis).
+- Uses Uniform spline interpolation (8 subdivisions) so spline progress tracks
+  arc length approximately instead of inheriting uneven control-point timing.
+- Runs Python at Expression priority 0 and Align to Spline at Expression 1.
+
+This is a FLYING lap. It starts at the speed permitted at the first sample,
+not at a standing start. With looping off it freezes at the end of the lap;
+the stop itself is not simulated braking. With looping on, end and start
+speeds match. Time is evaluated directly, so backwards scrubbing works.
+Changing FPS does not change lap duration in seconds.
+
+SCENE SCALE AND EDITS
+Physics uses the original metre-based racing geometry, independent of your
+chosen display size and plane. Scaling the whole circuit is a visual change;
+reported speeds remain in real-track km/h. This is useful for motion graphics.
+The geometric curvature model is baked at creation. Editing spline points,
+handles or its link afterward does NOT rebuild that model. Recreate the
+circuit for a fresh bake. Keep racing-line interpolation set to Uniform.
+Non-uniform scaling distorts geometry and invalidates physical interpretation.
+
+TIMELINE
+At creation, project and preview ends extend to fit one simulated lap,
+rounded up to a whole frame. Longer existing ranges are retained.
+After changing performance settings, Start frame or FPS, extend the timeline
+manually if necessary; the expression never changes document ranges during
+playback. Calculated lap seconds tells you how long to allow.
+Use at least ceil(start_frame + lap_seconds * FPS) for the end frame.
+One Undo removes the new object group; timeline changes remain after Undo.
+
+HOW REALISTIC IS IT?
+This is an adjustable animation model, not measured F1 telemetry. Acceleration,
+braking and lateral grip use separate constant limits; there is no combined
+traction circle, speed-dependent aero, engine power curve, gears, DRS, tyre
+model, elevation, banking or weather. The smoothed historical track data also
+limits accurate braking-point placement. Defaults are a visual starting point.
+For example, default Montreal is roughly 73.7 s on the supplied geometry;
+that similarity to its record does not validate the physics.
+
+CIRCUIT OUTPUT
+Separate closed editable splines for inner/outer edges, centreline and racing
+line. Suzuka uses Left/Right labels because the circuit crosses itself; all
+geometry is flat, so its bridge is not elevated. The camera is a child of the
+rig null with an editable elevated and downward-looking local transform. The script does not automatically activate the camera.
+Splines need Sweep or other geometry for normal rendering.
+
+DIALOG OPTIONS
+Longest dimension: fits the paths to the requested scene-unit size AFTER
+rotation (default 1200). This is graphic size, not a metre conversion.
+Plane: XZ for Top view, XY for Front view. Rotation is in degrees.
+Smooth: editable Bezier curves; off creates source polylines.
+Edge, centreline and racing-line layers can be enabled independently. A camera
+rig always includes the racing line, even if its separate box is unchecked.
+Select the circuit group and use Frame Selected (normally S) to find it.
+
+INCLUDED CIRCUITS (19)
+Austin, Budapest, Catalunya, Hockenheim, Melbourne, MexicoCity, Montreal,
+Monza, Sakhir, SaoPaulo, Sepang, Shanghai, Silverstone, Sochi, Spa,
+Spielberg, Suzuka, YasMarina, Zandvoort.
+These are historical configurations, not a current-season circuit collection.
+Source path starts need not correspond to the official start/finish line.
+
+RECORD PRESETS (constant-speed mode only)
+Offline race-record references, not qualifying records. Sources were checked
+31 October 2026; see Lap_Record_Sources.json. They do not update automatically.
+Melbourne, Catalunya and Yas Marina use historical-layout records. Spielberg
+uses the 2020 Sainz record for the historical 4.318 km configuration.
+Zandvoort's 2021 record is a newer-layout reference: its bundled geometry is
+the older DTM layout. TUM geometry is approximate and not year-certified.
+Use a custom duration when a different era or configuration is required.
+
+VALIDATION
+All 19 circuits passed numerical checks for top speed, acceleration, braking,
+cornering limits and seam continuity. Checked parameter sensitivity,
+time-distance derivatives, analytic straight/circle cases and invalid inputs.
+Signature-matched C4D test doubles checked the dialog, camera hierarchy,
+tag links, cache invalidation, FPS-independent playback, scrubbing, looping,
+constant-speed fallback and timeline extension. Cinema 4D itself was not
+available for in-app validation; prior v1.3 was confirmed working by the user.
+
+DATA ATTRIBUTION AND SOURCE
+TUM - Institute of Automotive Technology (TUMFTM), racetrack-database
+https://github.com/TUMFTM/racetrack-database
+Revision: e59595d1f3573b30d1ded6a08984935b957688e0
+OpenStreetMap-derived smoothed centre coordinates and satellite-derived widths.
+Racing lines are TUM minimum-curvature estimates, not recorded driver paths.
+See source_data/UPSTREAM_README.md for original credits. Unmodified source
+CSV files are included in source_data. The script's embedded data is JSON
+serialized from those numeric CSV values, zlib compressed and Base85 encoded.
+To replace data, edit the decoded dictionary and re-encode DATA_B85 using
+base64.b85encode(zlib.compress(json.dumps(data).encode('utf-8'))).
+Upstream data and new importer code: LGPL-3.0, without warranty.
+See DATA_LICENSE_LGPL3.txt and GPL3.txt.
